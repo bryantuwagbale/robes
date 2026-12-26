@@ -46,7 +46,7 @@ section{max-width:560px;margin:0 auto;padding:calc(14px + var(--sat)) 16px calc(
 .none{height:100%;display:grid;place-items:center;color:var(--soft)}
 .g{display:block;filter:drop-shadow(0 2px 2px #0005) drop-shadow(0 10px 14px #0006)}
 #check{border-radius:12px;background:var(--deep);padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;width:100%;min-height:82px}
-#check b{font-weight:650;line-height:1.25}#check small{grid-column:2;font-size:14px;color:var(--soft);line-height:1.3}#check[data-k=ok] .ic{color:var(--good)}#check[data-k=no] .ic{color:var(--flag)}#check[data-k=ask] .ic{color:var(--go)}
+#check b{font-weight:650;line-height:1.25}#check small{grid-column:2;font-size:14px;color:var(--soft);line-height:1.3}#check[data-k=ok] .ic{color:var(--good)}#check[data-k=no] .ic{color:var(--flag)}#check[data-k=off] .ic{color:var(--soft)}#check[data-k=ask] .ic{color:var(--go)}
 .acts{display:flex;gap:8px}.acts .main{flex:1}
 /* closet */
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px}.chips::-webkit-scrollbar{display:none}
@@ -73,7 +73,7 @@ dialog{background:linear-gradient(180deg,#2b313e,#1e232c 420px);box-shadow:inset
 button:active{transform:scale(.955);filter:brightness(1.1)}.track button:active{filter:none}
 #glow{position:absolute;left:50%;top:34%;width:150vw;max-width:760px;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,currentColor,transparent);opacity:.26;pointer-events:none;transition:color .7s var(--e-out)}
 #pick{position:relative;overflow:clip}#pick>*:not(#glow){position:relative}
-.free{scroll-snap-type:none!important}drag-tick{position:absolute;inset:0;display:block;z-index:3;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.free{scroll-snap-type:none!important}drag-tick{overflow:hidden;contain:strict;position:absolute;inset:0;display:block;z-index:3;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #open{position:fixed;inset:0 0 auto;height:max(100dvh,var(--full,0px));z-index:50;overflow:hidden;background:#0d0f14;perspective:1300px;perspective-origin:50% 42%;-webkit-user-select:none;user-select:none}
 #open .in{position:absolute;inset:0;background:radial-gradient(75% 46% at 50% 38%,#59629e 0,#2a3050 42%,#12151c 100%);display:grid;justify-items:center;align-content:start;padding-top:34vh}
 #open .in::before{content:'';position:absolute;left:0;right:0;top:calc(34vh + 9px);height:7px;background:linear-gradient(180deg,#eef0ff,#8d96c9 45%,#3d4466);box-shadow:0 10px 26px #0009,0 -60px 90px #aab2ff2e}
@@ -98,6 +98,7 @@ button:active{transform:scale(.955);filter:brightness(1.1)}.track button:active{
 #load .sway{width:150px;height:190px;position:relative;transform-origin:50% 8px}#load .sway>svg:first-child{position:absolute;left:43px;top:0;width:64px;fill:none;stroke:#dfe3ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #load .g{position:absolute;left:5px;top:34px;width:140px;height:140px;opacity:0;animation:swap 2.700s calc(var(--n)*.9s) infinite both}@keyframes swap{0%{opacity:0;transform:translateX(46px) scale(.9)}9%,30%{opacity:1;transform:none}39%,100%{opacity:0;transform:translateX(-46px) scale(.9)}}
 #load p{font-weight:650}
+.pal li{display:grid;grid-template-columns:26px 92px 1fr;gap:10px;align-items:center;min-height:42px;border-top:1px solid #ffffff12}.pal li:first-child{border:0}.pal b{font-weight:650;text-transform:capitalize}.pal span{display:flex;flex-wrap:wrap;gap:6px}.pal i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 1px #ffffff59,inset 0 0 0 1px #ffffff26,0 2px 5px #0005}
 dialog::before{content:'';display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:-8px auto 10px}dialog[open]{animation:up .42s var(--e-sheet)}dialog::backdrop{background:#0b0d12a6;animation:fade .3s}dialog.bye{transform:translateY(100%);transition:transform .24s cubic-bezier(.55,0,1,.45)}
 @keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
 dialog .big,dialog .big .g{height:130px;width:100%}label.f,.f{display:block;font-weight:650;margin:16px 0 8px}
@@ -116,7 +117,7 @@ html.app{overscroll-behavior:none;-webkit-touch-callout:none}html.app body{-webk
 <section id="welcome" hidden></section><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lit" x1=".25" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".38" stop-color="#fff" stop-opacity=".04"/><stop offset=".6" stop-color="#000" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient><linearGradient id="side"><stop offset="0" stop-color="#000" stop-opacity=".26"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><linearGradient id="lit2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs></svg>
 <section id="pick"><div id="glow"></div><div class="head"><h1>robes</h1><button class="round" id="layerBtn" aria-pressed="false"></button></div>
 <div class="seg" id="mode"></div><div id="rails"></div><button id="check"></button>
-<div class="acts"><button class="round btn" id="save" aria-label="Save this look" style="width:54px;height:50px;padding:0"></button><button class="round btn" id="shuf" aria-label="Shuffle the outfit" style="width:54px;height:50px;padding:0"></button><button class="btn main" id="wear"></button></div></section>
+<div class="acts"><button class="round btn" id="save" aria-label="Save this look" style="width:54px;height:50px;padding:0"></button><button class="round btn" id="shuf" aria-label="Shuffle the outfit" style="width:54px;height:50px;padding:0"></button><button class="round btn" id="palB" style="width:54px;height:50px;padding:0"></button><button class="btn main" id="wear"></button></div></section>
 <section id="closet" hidden></section><section id="laundry" hidden></section><section id="looks" hidden></section><section id="donate" hidden></section>
 </main>
 <nav id="nav"></nav><dialog id="sheet"></dialog><div id="toast" role="status"></div>
@@ -128,14 +129,20 @@ const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // color name -> [hex, family]. Family '' does not count toward the two-color limit.
-const COLOR={Black:['#22252c',''],White:['#f3f2ee',''],'Off-white':['#d6d6d0',''],Gray:['#949aa3',''],'Dark gray':['#50555e',''],Navy:['#263a6b','blue'],Blue:['#2f63cf','blue'],'Light blue':['#9cc6ea','blue'],Denim:['#4b6d9a','blue'],'Gray-blue':['#71899f','blue'],'Gray-green':['#7d9484','green'],Seafoam:['#8fd0b7','green'],Green:['#3f8f5c','green'],'Forest green':['#25543b','green'],Lime:['#b6d84b','green'],Cream:['#e4d5b9','tan/brown'],Tan:['#cdb08a','tan/brown'],'Soft brown':['#a27e5e','tan/brown'],Brown:['#74492f','tan/brown'],Gold:['#b08f56','tan/brown'],Yellow:['#e9c84a','yellow'],Orange:['#dd7a35','orange'],Rust:['#a8492f','red'],Red:['#c4343b','red'],Burgundy:['#6d2233','red'],Pink:['#e9a9b8','pink'],Plum:['#6f3c6a','purple']};
+const COLOR={Black:['#22252c',''],White:['#f3f2ee',''],'Off-white':['#d6d6d0',''],Gray:['#949aa3','gray'],'Dark gray':['#50555e','gray'],Navy:['#263a6b','dark blue'],Blue:['#2f63cf','dark blue'],'Light blue':['#9cc6ea','light blue'],Denim:['#4b6d9a','dark blue'],'Gray-blue':['#71899f','light blue'],'Gray-green':['#7d9484','green'],Seafoam:['#8fd0b7','green'],Green:['#3f8f5c','green'],'Forest green':['#25543b','green'],Lime:['#b6d84b','green'],Cream:['#e4d5b9','beige'],Tan:['#cdb08a','beige'],'Soft brown':['#a27e5e','brown'],Brown:['#74492f','brown'],Gold:['#b08f56','beige'],Yellow:['#e9c84a','yellow'],Orange:['#dd7a35','orange'],Rust:['#a8492f','red'],Red:['#c4343b','red'],Burgundy:['#6d2233','purple'],Pink:['#e9a9b8','pink'],Plum:['#6f3c6a','purple']};
+// The A Pair & A Spare "Colour Dressing Guide" (genevavanderzeil.com): main color -> [pairs with, tonal]. Black and white go with everything.
+const CHART={pink:[['light blue','dark blue','gray'],['red','beige']],red:[['light blue','dark blue','gray'],['pink','beige']],orange:[['green','light blue','dark blue'],['beige','brown']],beige:[['dark blue','purple','brown'],['yellow','orange']],yellow:[['green','dark blue'],['beige']],green:[['orange','purple'],['yellow','light blue']],'light blue':[['pink','red','orange'],['dark blue','purple']],'dark blue':[['pink','red','yellow','gray'],['light blue','purple']],purple:[['orange','gray','green'],['light blue','dark blue']],brown:[['beige'],['orange']],gray:[['pink','red','dark blue','purple'],[]]};
+const DOT={pink:'#e9a9b8',red:'#c4343b',orange:'#dd7a35',beige:'#dcc9a6',yellow:'#e9c84a',green:'#3f8f5c','light blue':'#9cc6ea','dark blue':'#263a6b',purple:'#6f3c6a',brown:'#74492f',gray:'#949aa3'};
+const goes=c=>[...new Set([...CHART[c].flat(),...Object.keys(CHART).filter(k=>CHART[k].flat().includes(c))])];
+// What a piece adds to the count. Jeans are a neutral basic in the guide; brown leather shoes are let off here, since they go with the belt.
+const tone=i=>i.type==='jeans'||((i.type==='dress'||i.type==='boot')&&COLOR[i.color]?.[1]==='brown')?'':COLOR[i.color]?.[1]||'';
 const CAT={top:'Tops',layer:'Layers',bottom:'Bottoms',shoes:'Shoes',extra:'Extras'};
 const TYPE={top:{tee:'Tee',polo:'Polo',shirt:'Button-up',long:'Long sleeve',turtle:'Turtleneck'},layer:{zip:'Quarter-zip',hoodie:'Hoodie',jacket:'Jacket',shell:'Hooded jacket'},bottom:{slacks:'Slacks',jeans:'Jeans',cargo:'Cargos'},shoes:{dress:'Dress shoes',sneaker:'Sneakers',boot:'Boots',slide:'Slides'},extra:{belt:'Belt',watch:'Watch'}};
 const STATUS={ok:'Wearing',fix:'Fix first',keep:'Keepsake',donate:'Donate'};
 // id | name | category | type | color ('' = not known yet) | uses (w work, c casual) | status | pattern | note
 const HOME=document.documentElement.dataset.home==='1';
 const SEED=``;
-const parse=t=>t.split('\n').filter(Boolean).map(l=>{const[id,name,cat,type,color,use,status,pat,note]=l.split('|');return{id,name,cat,type,color,use:use==='wc'&&/slacks/i.test(name)?'w':use,status:status||'donate',pat,note}});
+const parse=t=>t.split('\n').filter(Boolean).map(l=>{const[id,name,cat,type,color,use,status,pat,note]=l.split('|');return{id,name,cat,type,color,use:use==='wc'&&(type==='zip'||/slacks/i.test(name))?'w':use,status:status||'donate',pat,note}});
 
 /* ---- drawings: 100x100, filled with the item's color ---- */
 const S='stroke="var(--st)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"',D='fill="none" stroke="var(--dt)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"';
@@ -199,17 +206,26 @@ if(IOS_TAP){
 addEventListener('click',e=>{const b=e.isTrusted&&e.target.classList?.contains('hx')&&e.target.parentElement;if(!b||['wl','ld','bk'].includes(b.id))return;e.stopImmediatePropagation();setTimeout(()=>b.click(),0)},true);
 const scan=n=>{if(n.nodeType!==1)return;const h=n.closest('button');if(h)tactile(h);else n.querySelectorAll('button').forEach(tactile)};scan(document.body);new MutationObserver(m=>{for(const x of m){if(x.target.nodeName==='BUTTON')scan(x.target);x.addedNodes.forEach(scan)}}).observe(document.body,{childList:true,subtree:true})}
 if(VIB)addEventListener('click',e=>{if(e.isTrusted&&e.target.closest?.('button'))haptic('tick')},true);
-// iPhone, while a finger drags: iOS also plays the switch tap each time a dragged switch crosses its middle, starting 0.2s into the touch.
-// An invisible switch follows the finger, and hops to its other side for each tick. Method from github.com/ilyassesalama/vibration
-// (MIT License, Copyright (c) 2026 Ilyasse). A touch under 0.2s ticks once when the finger lifts.
-function dragTicks(box,on){const host=document.createElement('drag-tick'),sw=document.createElement('input'),W=4000,rest='-webkit-appearance:none;appearance:none;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;border:0;opacity:0';sw.type='checkbox';sw.setAttribute('switch','');sw.tabIndex=-1;host.setAttribute('aria-hidden','true');host.attachShadow({mode:'closed'}).append(sw);box.append(host);
-const idle=()=>sw.style.cssText=buzzOn()?rest:'display:none';idle();let d=null,back=0;
-const place=()=>{if(!buzzOn())return;sw.style.cssText=`-webkit-appearance:none;appearance:none;position:absolute;top:0;left:${d.x-host.getBoundingClientRect().left-W*(d.side?.75:.25)}px;width:${W}px;height:8px;margin:0;border:0;opacity:0;pointer-events:none`;void sw.offsetWidth};
-const find=(l)=>[...l].find(t=>t.identifier===d.id),opt={passive:true};
-host.addEventListener('touchstart',e=>{if(d||e.targetTouches.length!==1)return;const t=e.changedTouches[0];clearTimeout(back);d={id:t.identifier,x0:t.clientX,y0:t.clientY,x:t.clientX,t0:performance.now(),side:0,want:0,last:0,far:0,pts:[[e.timeStamp,t.clientX]]};on.down();place()},opt);
-host.addEventListener('touchmove',e=>{const t=d&&find(e.changedTouches);if(!t)return;d.x=t.clientX;d.far=Math.max(d.far,Math.hypot(t.clientX-d.x0,t.clientY-d.y0));d.pts.push([e.timeStamp,t.clientX]);if(d.pts.length>6)d.pts.shift();if(on.move(d.x-d.x0))d.want=2;const now=performance.now();if(d.want&&now-d.t0>=250&&now-d.last>38){d.want--;d.last=now;d.side^=1;window.__ticks?.push(now)}place()},opt);
-const end=e=>{if(!d||find(e.touches))return;const c=d,now=performance.now(),held=now-c.t0;d=null;if(held>=200){sw.style.display='none';void sw.offsetWidth}back=setTimeout(idle,Math.max(60,c.t0+300-now));const a=c.pts[0],z=c.pts.at(-1),v=z[0]>a[0]&&e.timeStamp-z[0]<80?(z[1]-a[1])/(z[0]-a[0]):0;if(c.far<9&&e.type==='touchend'){on.up(0,0);if(held<500)setTimeout(()=>on.tap(c.x0,c.y0),40)}else on.up(c.x-c.x0,v)};
-host.addEventListener('touchend',end,opt);host.addEventListener('touchcancel',end,opt)}
+// iPhone, while a finger drags. Safari also plays the switch tap each time the finger crosses the middle of a switch it is tracking,
+// so an invisible switch follows the finger and hops to its other side for each tick (method from github.com/ilyassesalama/vibration,
+// MIT License, Copyright (c) 2026 Ilyasse). Safari starts tracking 0.2s after a touch lands, which is longer than a flick. But if the
+// touch end is prevented, Safari never stops tracking, so every swipe after the first one can tick from its first move.
+// A tracked switch also catches the page's next tap, so any touch outside the rails lets go of it first.
+const RAILS=new Set();let holder=null;
+const letGo=r=>{if(!r||!r.armAt)return;const now=performance.now(),sw=r.sw;sw.disabled=true;sw.disabled=false;if(now<r.armAt+60){sw.style.display='none';void sw.offsetWidth;clearTimeout(r.back);r.held=true;r.back=setTimeout(()=>{r.held=false;sw.style.display=buzzOn()?'':'none'},r.armAt+90-now)}r.armAt=0;if(holder===r)holder=null},letGoAll=()=>{RAILS.forEach(letGo);RAILS.clear()};
+if(IOS_TAP)addEventListener('touchstart',e=>{if(e.target.nodeName!=='DRAG-TICK')letGo(holder)},{capture:true,passive:true});
+function dragTicks(box,on){const host=document.createElement('drag-tick'),sw=document.createElement('input'),W=4000,r={sw,armAt:0,back:0};RAILS.add(r);host.setAttribute('aria-hidden','true');sw.type='checkbox';sw.setAttribute('switch','');sw.tabIndex=-1;
+sw.style.cssText=`-webkit-appearance:none;appearance:none;position:absolute;top:0;left:-1000px;width:${W}px;height:100%;margin:0;border:0;opacity:0;touch-action:none`;if(!buzzOn())sw.style.display='none';host.attachShadow({mode:'closed'}).append(sw);box.append(host);
+let d=null,side=0;const place=()=>{sw.style.left=d.x-host.getBoundingClientRect().left-W*(side?.75:.25)+'px';void sw.offsetWidth},find=l=>[...l].find(t=>t.identifier===d.id);
+host.addEventListener('touchstart',e=>{if(d||e.targetTouches.length!==1)return;const t=e.changedTouches[0],now=performance.now();sw.style.display=buzzOn()?'':'none';
+d={id:t.identifier,x0:t.clientX,y0:t.clientY,x:t.clientX,t0:now,armed:r.armAt>0&&now>r.armAt,want:0,any:false,last:0,far:0,pts:[[e.timeStamp,t.clientX]]};if(!d.armed)r.armAt=now+205;holder=r;on.down();place()},{passive:false});
+host.addEventListener('touchmove',e=>{const t=d&&find(e.changedTouches);if(!t)return;d.x=t.clientX;const dx=d.x-d.x0,now=performance.now(),quick=now-d.t0<200;d.far=Math.max(d.far,Math.hypot(dx,t.clientY-d.y0));d.pts.push([e.timeStamp,t.clientX]);if(d.pts.length>6)d.pts.shift();
+if(on.move(dx)){d.want=quick?1:2;d.any=true}else if(quick&&!d.any&&Math.abs(dx)>28){d.want=1;d.any=true}
+if(d.want&&(d.armed||now-d.t0>=210)&&now-d.last>26){d.want--;d.last=now;side^=1;sw.checked=!!side;window.__ticks?.push(now)}place()},{passive:false});
+const end=e=>{if(!d||find(e.touches))return;const c=d;d=null;const left=c.t0+205-performance.now();if(e.type==='touchend'&&e.cancelable)e.preventDefault();else if(e.type==='touchend'&&left>20){sw.style.display='none';void sw.offsetWidth;setTimeout(()=>{if(!r.held)sw.style.display=buzzOn()?'':'none'},0);r.armAt=c.t0+205}else r.armAt=0; // can't be prevented: with the switch out of the layout for a moment, Safari drops this touch but its 0.2s timer still runs
+
+const a=c.pts[0],z=c.pts.at(-1),v=z[0]>a[0]&&e.timeStamp-z[0]<80?(z[1]-a[1])/(z[0]-a[0]):0;if(c.far<9&&e.type==='touchend'){on.up(0,0);if(performance.now()-c.t0<500)setTimeout(()=>on.tap(c.x0,c.y0),40)}else on.up(c.x-c.x0,v)};
+host.addEventListener('touchend',end,{passive:false});host.addEventListener('touchcancel',end,{passive:true})}
 const tapsClass=()=>document.documentElement.classList.toggle('no-taps',!buzzOn());tapsClass();
 
 /* ---- state ---- */
@@ -222,20 +238,20 @@ const pool=c=>items().filter(i=>i.cat===c&&i.status==='ok'&&!i.dirty&&(st.mode==
 const slots=()=>[...(st.layer?['layer']:[]),'top','bottom','shoes'];
 const outfit=()=>slots().map(c=>{const p=pool(c);return p.find(i=>i.id===st.sel[st.mode][c])||p[0]}).filter(Boolean);
 function judge(o){const un=o.filter(i=>!i.color);if(un.length)return{k:'ask',t:`What color is the ${un[0].name}?`,s:'Tap to set it, then this can check the outfit.',id:un[0].id};
-const f=[...new Set(o.map(i=>COLOR[i.color]?.[1]).filter(Boolean))],list=f.length>1?f.slice(0,-1).join(', ')+' and '+f.at(-1):f[0];
-const tonal=f.length===1&&o.every(i=>COLOR[i.color][1]);
-const r=f.length>2?{k:'no',t:`${f.length} colors: ${list}`,s:'The limit is two. Try black, white or gray.'}:{k:'ok',t:f.length===0?'All neutrals':f.length===1?(tonal?`Tonal: all ${list}`:`One color: ${list}`):`Two colors: ${list}`,s:''};
+const f=[...new Set(o.map(tone).filter(Boolean))],list=f.length>1?f.slice(0,-1).join(', ')+' and '+f.at(-1):f[0],or=a=>a.length>1?a.slice(0,-1).join(', ')+' or '+a.at(-1):a[0];
+const r=f.length>2?{k:'no',t:`${f.length} colors: ${list}`,s:'The palette stops at two, plus black and white.'}:f.length===2&&!goes(f[0]).includes(f[1])?{k:'no',t:`Off palette: ${list}`,s:`${f[0][0].toUpperCase()+f[0].slice(1)} goes with ${or(goes(f[0]))}.`}:{k:'ok',t:f.length===0?'All neutrals':f.length===1?`One color: ${list}`:`On palette: ${list}`,s:''};
+if(r.k==='no'&&st.anyColor){r.k='off';r.t=r.t.replace('Off palette','Colors');r.s='Palette is off, so anything goes.'}
 const n=[],off=o.filter(i=>!i.use.includes('w')),shoe=o.find(i=>i.cat==='shoes');
 for(const i of o)if(i.note)n.push(`${i.name}: ${i.note.toLowerCase()}.`);
 const top=o.find(i=>i.cat==='top'),w=top&&lastWorn(top.id,true);if(w&&ago(w)<7)n.push(`You wore this top ${agoText(w)}.`);
 if(st.mode==='a'&&off.length)n.push(`Not for work: ${off[0].name}.`);
 if(st.mode==='w'&&shoe&&/Brown|Black/.test(shoe.color))n.push(`Tucked in, ${shoe.color.toLowerCase()} belt.`);
-if(r.k==='ok')r.s=n.slice(0,2).join(' ')||'Within the two-color limit.';return r}
+if(r.k==='ok')r.s=n.slice(0,2).join(' ')||'Black and white go with everything.';return r}
 
 /* ---- pick ---- */
 let railKey='';
 function rails(force){const key=st.mode+JSON.stringify(slots().map(c=>pool(c).map(i=>i.id+i.color+i.name)))+st.layer;if(!force&&key===railKey)return;railKey=key;
-$('rails').innerHTML=slots().map(c=>`<div class="rail" style="--f:${c==='shoes'?.72:c==='bottom'?1.12:1}"><div class="track" data-c="${c}" tabindex="0" role="group" aria-label="${CAT[c]}, swipe to choose">${pool(c).map(i=>`<button data-i="${esc(i.id)}" tabindex="-1">${draw(i)}<span>${esc(i.name)}</span></button>`).join('')||`<div class="none">${items().some(i=>i.cat===c&&i.dirty)?'All in the laundry':'Nothing here yet'}</div>`}</div></div>`).join('');
+letGoAll();$('rails').innerHTML=slots().map(c=>`<div class="rail" style="--f:${c==='shoes'?.72:c==='bottom'?1.12:1}"><div class="track" data-c="${c}" tabindex="0" role="group" aria-label="${CAT[c]}, swipe to choose">${pool(c).map(i=>`<button data-i="${esc(i.id)}" tabindex="-1">${draw(i)}<span>${esc(i.name)}</span></button>`).join('')||`<div class="none">${items().some(i=>i.cat===c&&i.dirty)?'All in the laundry':'Nothing here yet'}</div>`}</div></div>`).join('');
 document.querySelectorAll('.track').forEach(t=>{const c=t.dataset.c,b=[...t.querySelectorAll('button')];if(!b.length)return;const at=Math.max(0,b.findIndex(x=>x.dataset.i===st.sel[st.mode][c]));
 const w=()=>b[0].offsetWidth||1,paint=()=>{const p=t.scrollLeft/w();b.forEach((x,i)=>{const d=Math.min(1.6,Math.abs(i-p));if(d<1.6||x.style.opacity!=='0'){x.style.opacity=d>=1.6?0:1-d*.62;x.style.transform=`scale(${1-Math.min(1,d)*.32})`}x.querySelector('span').style.opacity=Math.max(0,1-d*2.2)})};
 t.scrollLeft=at*w();paint();let raf=0,cur=at,spin=false,an=0;
@@ -258,10 +274,12 @@ $('mode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===st
 function swapRails(){const r=$('rails');if(calm())return rails(true),verdict();r.animate([{opacity:1},{opacity:0,transform:'scale(.98)'}],{duration:110,easing:'ease-in'}).onfinish=()=>{rails(true);verdict();r.animate([{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'})}}
 function layerBtn(){const b=$('layerBtn');b.innerHTML=ic('layers');b.setAttribute('aria-pressed',st.layer);b.setAttribute('aria-label',st.layer?'Remove the layer':'Add a layer');b.style.cssText=st.layer?'background:var(--go);color:var(--pen)':''}
 $('layerBtn').onclick=()=>{st.layer=!st.layer;keep();layerBtn();swapRails()};
-// Shuffle: random clean clothes for this mode that pass the color check, skipping what was worn in the last three days when it can.
+const palB=()=>{const b=$('palB'),on=!st.anyColor;b.innerHTML=ic('palette');b.style.color=on?'var(--go)':'var(--soft)';b.style.opacity=on?1:.6;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Palette on: shuffle follows it':'Palette off: shuffle uses any colors')};palB();
+$('palB').onclick=()=>{st.anyColor=!st.anyColor;keep();palB();verdict();toast(st.anyColor?'Palette off: shuffle uses any colors':'Palette on: shuffle follows it')};
+// Shuffle: random clean clothes, all work or all casual, that follow the palette unless it is off, skipping what was worn in the last three days when it can.
 $('shuf').innerHTML=ic('shuffle');
-$('shuf').onclick=()=>{const S=slots(),was=outfit().map(i=>i.id),P=S.map(c=>{const p=pool(c),col=p.filter(i=>i.color),new3=col.filter(i=>{const w=c!=='shoes'&&lastWorn(i.id);return!w||ago(w)>3});return new3.length?new3:col.length?col:p});if(P.some(p=>!p.length))return haptic('nope'),toast('Nothing clean to shuffle here');
-let o,ok=false;for(let k=0;k<400&&!ok;k++){o=P.map(p=>p[Math.random()*p.length|0]);ok=judge(o).k==='ok'&&!same(o.map(i=>i.id),was)}
+$('shuf').onclick=()=>{const side=st.mode==='a'?(Math.random()<.5?'w':'c'):st.mode,S=slots(),was=outfit().map(i=>i.id),P=S.map(c=>{const p=pool(c).filter(i=>i.use.includes(side)),col=p.filter(i=>i.color),new3=col.filter(i=>{const w=c!=='shoes'&&lastWorn(i.id);return!w||ago(w)>3});return new3.length?new3:col.length?col:p});if(P.some(p=>!p.length))return haptic('nope'),toast('Nothing clean to shuffle here');
+let o,ok=false;for(let k=0;k<400&&!ok;k++){o=P.map(p=>p[Math.random()*p.length|0]);ok=(st.anyColor||judge(o).k==='ok')&&!same(o.map(i=>i.id),was)}
 o.forEach((i,n)=>st.sel[st.mode][S[n]]=i.id);keep();if(!calm())$('shuf').firstChild.animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'});
 S.forEach((c,n)=>document.querySelector(`.track[data-c=${c}]`)?.spinTo(o[n].id,700+n*170));verdict()};
 $('save').onclick=()=>{const ids=outfit().map(i=>i.id),hit=Object.entries(col('looks')).find(([,l])=>same(l.ids,ids));if(hit){put('looks',hit[0],null);toast('Look removed')}else{put('looks','l'+Date.now(),{ids,mode:st.mode,at:Date.now()});haptic('save');toast('Look saved')}};
@@ -317,7 +335,7 @@ sheet.onclick=e=>{if(e.target===sheet)return performance.now()-openedAt>400&&shu
 if(b.dataset.k){const{k,v}=b.dataset,y=sheet.scrollTop;if(k==='use'){const s=new Set(draft.use);s.has(v)?s.delete(v):s.add(v);draft.use=[...'wc'].filter(c=>s.has(c)).join('')}else draft[k]=v;if(k==='cat')draft.type=Object.keys(TYPE[v])[0];form();sheet.scrollTop=y;sheet.querySelector(`[data-k="${k}"][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true});if(k==='color'&&!calm())$('prev').animate([{transform:'scale(.94)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});return}
 if('dirty'in b.dataset){const y=sheet.scrollTop;draft.dirty=!draft.dirty;if(!draft.dirty)draft.washedAt=Date.now();form();sheet.scrollTop=y;sheet.querySelector('[data-dirty]').focus({preventScroll:true});return}
 if('save'in b.dataset){const more=b.dataset.save==='more',kind=[draft.cat,draft.type,draft.use,draft.dirty];if(!wash(draft))draft.dirty=false;const{id,...d}=draft;d.name=d.name.trim();if(!d.name){haptic('nope');$('nm').focus();return toast('Give it a name first')}const nid=id||'my'+Date.now(),was=id&&byId(id),ch=was?Object.fromEntries(Object.entries(d).filter(([k,v])=>v!==was[k])):d;if(Object.keys(ch).length)put('items',nid,ch);if(more){edit(null);[draft.cat,draft.type,draft.use,draft.dirty]=kind;form()}else shut();haptic('save');toast(id?'Saved':'Added to your closet')}};
-function info(){draft=null;sheet.innerHTML=`<div class="head"><h2>How the color check works</h2><button class="round" data-x aria-label="Close">${ic('close')}</button></div><ul class="info"><li><b>Two colors at most.</b> This is the rule from your Wardrobe Rehab chart.</li><li><b>Black, white and gray are free.</b> The chart frees black and white. Gray was added here.</li><li><b>Shades count once.</b> Tan and brown are one color. So are navy and light blue.</li><li><b>Prints are ignored.</b> Only the main color of a piece counts.</li></ul>`;open()}
+function info(){draft=null;sheet.innerHTML=`<div class="head"><h2>Your palette</h2><button class="round" data-x aria-label="Close">${ic('close')}</button></div><p class="soft" style="margin-bottom:10px">Two colors at most, and they have to go together here. Black and white go with everything.</p><ul class="pal">${Object.keys(CHART).map(c=>`<li><i style="background:${DOT[c]}"></i><b>${c}</b><span>${goes(c).map(k=>`<i style="background:${DOT[k]}" title="${k}"></i>`).join('')}</span></li>`).join('')}</ul><p class="small soft" style="margin-top:12px">From the A Pair & A Spare Colour Dressing Guide. Jeans, prints and brown leather shoes don't count.</p>`;open()}
 let tt=0;function toast(m,undo){const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.style.cssText='margin-left:14px;text-decoration:underline;font-weight:750;min-height:24px';b.onclick=()=>{undo();t.classList.remove('on')};t.append(b)}t.style.pointerEvents=undo?'auto':'none';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{t.classList.remove('on');t.style.pointerEvents='none'},undo?4500:2200)}
 
 /* ---- Home Screen copy: the closet lives only on the phone, so it can be saved to and loaded from a file ---- */
