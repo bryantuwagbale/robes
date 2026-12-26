@@ -1,4 +1,4 @@
-# Robes
+# robes
 
 A wardrobe picker for a phone: swipe an outfit together, check its colors, track the laundry bin.
 

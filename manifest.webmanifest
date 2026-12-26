@@ -1,6 +1,6 @@
 {
- "name": "Robes",
- "short_name": "Robes",
+ "name": "robes",
+ "short_name": "robes",
  "description": "A wardrobe picker.",
  "start_url": "./",
  "scope": "./",
