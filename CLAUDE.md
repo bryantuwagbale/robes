@@ -6,4 +6,5 @@ A wardrobe picker used as a Home Screen app on an iPhone 17 Pro Max (440x956). O
 - Haptics: iOS plays its tap only when a finger lands on a switch control, so tactile() puts an invisible one in every button. iOS 26.5+ gives one fixed-strength tick per tap; script cannot add or strengthen it.
 - The person picks the outfit; the app checks and remembers. Shuffle is the one feature that picks, and only when tapped.
 - The app's name is always lowercase: robes.
+- The launch image is the first frame of the opening (closed closet doors), so iOS hands over without a jump. Keep them the same.
 - iOS sometimes lays the app out short of the screen; fit() and html.fit correct it. Swiping ticks through dragTicks() (method from ilyassesalama/vibration, MIT).
