@@ -6,6 +6,7 @@ A wardrobe picker used as a Home Screen app on an iPhone 17 Pro Max (440x956). O
 - Haptics: iOS plays its tap only when a finger lands on a switch control, so tactile() puts an invisible one in every button. iOS 26.5+ gives one fixed-strength tick per tap; script cannot add or strengthen it.
 - The person picks the outfit; the app checks and remembers. Shuffle is the one feature that picks, only when tapped, and it never mixes work with casual.
 - CHART holds the owner's color guide. Pairings come from it; don't invent others.
+- Garments have no outlines. Seams are a darker tone of the cloth, and CLOTH lifts very dark colors so they read on the charcoal.
 - The app's name is always lowercase: robes.
 - The icon is the opening stopped halfway: doors apart, clothes on a rail, all in grays. The opening and the icon may use shading for depth; the rest of the interface stays flat. Give a changed icon a new file name, or phones keep the old one.
 - The launch image is the first frame of the opening (closed closet doors), so iOS hands over without a jump. Keep them the same.
