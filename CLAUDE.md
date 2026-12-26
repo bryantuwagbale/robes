@@ -2,10 +2,10 @@
 A wardrobe picker used as a Home Screen app on an iPhone 17 Pro Max (440x956). One file, no framework: index.html. GitHub Pages serves main as is, so a push to main is a release.
 - This repo is public. Never commit a closet, a backup, or names of the owner's clothes. The closet is loaded from a file and lives in the phone's localStorage (keys closet.*); keep those keys readable by every new version.
 - sw.js serves the app cache-first. After any change, give V in sw.js a new ten-character hex value, or phones keep the old copy.
-- Style: black and gray, and the clothes are the only color. No glows, gradients, blur or cards; hairlines, space and Archivo (slightly condensed) do the work. Material Symbols only. Motion is short and on opacity and transform, off under Reduce Motion. American spelling.
+- Style: charcoal and gray with round corners, and the clothes are the only color. No glows, gradients or blur; surfaces are one flat step lighter than the ground. Archivo, slightly condensed. Material Symbols only. Motion is short and on opacity and transform, off under Reduce Motion. American spelling.
 - Haptics: iOS plays its tap only when a finger lands on a switch control, so tactile() puts an invisible one in every button. iOS 26.5+ gives one fixed-strength tick per tap; script cannot add or strengthen it.
 - The person picks the outfit; the app checks and remembers. Shuffle is the one feature that picks, only when tapped, and it never mixes work with casual.
 - CHART holds the owner's color guide. Pairings come from it; don't invent others.
 - The app's name is always lowercase: robes.
 - The launch image is the first frame of the opening (closed closet doors), so iOS hands over without a jump. Keep them the same.
-- iOS sometimes lays the app out short of the screen; fit() and html.fit correct it. Swiping ticks through dragTicks() (method from ilyassesalama/vibration, MIT). It prevents touchend on purpose: Safari then keeps tracking, so fast flicks tick. letGo() must run before any tap outside the rails.
+- iOS sometimes lays the app out short of the screen; fit() and html.fit correct it. Swiping ticks through dragTicks() (method from ilyassesalama/vibration, MIT). It prevents touchend on purpose: Safari then keeps tracking, so fast flicks tick. Never set the switch's checked from script: Safari drops its tracking. letGo() must run before any tap outside the rails.
