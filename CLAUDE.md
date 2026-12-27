@@ -8,6 +8,6 @@ A wardrobe picker used as a Home Screen app on an iPhone 17 Pro Max (440x956). O
 - CHART holds the owner's color guide. Pairings come from it; don't invent others.
 - Garments have no outlines. Seams are a darker tone of the cloth, and CLOTH lifts very dark colors so they read on the charcoal.
 - The app's name is always lowercase: robes.
-- The icon is half a shirt that reads as a lowercase r: cream letter, navy cuff, orange ground. The opening may use shading for depth; the rest of the interface stays flat. Give a changed icon a new file name, or phones keep the old one.
+- The icon is the word robes in heavy, condensed Archivo: cream on orange, nothing else. The opening may use shading for depth; the rest of the interface stays flat. Give a changed icon a new file name, or phones keep the old one.
 - The launch image is the first frame of the opening (closed closet doors), so iOS hands over without a jump. Keep them the same.
 - iOS sometimes lays the app out short of the screen; fit() and html.fit correct it. Swiping ticks through dragTicks() (method from ilyassesalama/vibration, MIT). It prevents touchend on purpose: Safari then keeps tracking, so fast flicks tick. Never set the switch's checked from script: Safari drops its tracking. letGo() must run before any tap outside the rails.
