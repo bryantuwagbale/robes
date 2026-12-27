@@ -5,9 +5,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1c1c1e">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon-64-v5.png">
+<link rel="icon" href="icons/favicon-64-v6.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch-1320x2868.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon-v5.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-v6.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -56,7 +56,9 @@ drag-tick{overflow:hidden;contain:strict;position:absolute;inset:0;display:block
 .acts{display:flex;gap:8px}.acts .round{width:52px;height:50px;padding:0}.acts #wear{flex:1}
 /* weather */
 #wxB{margin-left:auto;min-height:46px;padding:0 13px;border-radius:var(--r);background:var(--deep);display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}#wxB small{font-size:14px;font-weight:400;color:var(--soft)}
-#wxV{position:fixed;inset:0 0 auto;height:max(100dvh,var(--app-h,0px));z-index:30;background:var(--ground);display:flex;flex-direction:column;padding-top:var(--sat)}#wxV .bar{display:flex;align-items:center;gap:12px;padding:6px 18px 8px;flex:none}#wxV iframe{flex:1;width:100%;border:0;background:#1557b0;border-radius:18px 18px 0 0}
+#wxV{position:fixed;inset:0 0 auto;height:max(100dvh,var(--app-h,0px));z-index:30;background:var(--ground);overflow:hidden}#wxV iframe{display:block;width:100%;height:100%;border:0;background:var(--ground)}
+/* iOS blurs a band just under the status bar, so Back sits below it, in line with the name of the place */
+#wxV .round{position:absolute;z-index:2;left:12px;top:calc(var(--sat) + 3px);background:#1a2333a6;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:50%}html.app #wxV .round{top:calc(var(--sat) + 39px)}
 /* care */
 .care{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;background:var(--raise);border-radius:18px;padding:14px 16px;margin:0 0 14px;font-size:15px;line-height:1.35}.care dt{font-weight:600;color:var(--go)}.care dd{margin:0}
 .load{display:flex;align-items:center;gap:14px;margin:26px 0 12px}.load:first-of-type{margin-top:16px}.load>div{flex:1}.load p{font-size:14px;color:var(--soft);line-height:1.35;margin-top:3px}.load .btn{min-height:46px;flex:none}
@@ -293,7 +295,7 @@ function wxDraw(){if(!WXON)return;wx=wxRead();const b=$('wxB');b.hidden=false;co
 async function wxLoad(){wxDraw();const p=WXON&&wxPlace(),old=p&&wxGet('.fc.'+p.id);if(!p||wxBusy||Date.now()-(old?.got||0)<18e5)return;wxBusy=1;try{const m=await(await import(WXURL+'js/api.js')).load(p);localStorage.setItem('weather.1.fc.'+p.id,JSON.stringify(m))}catch{}wxBusy=0;wxDraw();if(st.tab==='pick'&&!$('pick').hidden)verdict()}
 // The picked colors go along, so the weather app draws its outfits in them.
 function wxOpen(){if(navigator.onLine===false&&!wxPlace())return toast('The weather needs a connection the first time.');const hex=i=>i?.color?(CLOTH[i.color]||COLOR[i.color][0]):'',o=outfit(),f=c=>hex(o.find(i=>i.cat===c));LS.set('worn',{top:f('top'),layer:f('layer'),bottom:f('bottom'),shoes:f('shoes')});
-const v=$('wxV');letGoAll();v.innerHTML=`<div class="bar"><button class="round" aria-label="Back to robes">${ic('left')}</button><h2>Weather</h2></div><iframe title="Weather" allow="geolocation"></iframe>`;const fr=v.lastElementChild;fr.onload=()=>{try{fr.contentDocument.documentElement.style.setProperty('--sab',probe.offsetWidth+'px')}catch{}};fr.src=WXURL+'#/today';v.hidden=false;document.body.style.overflow='hidden';if(!calm())v.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'});
+const v=$('wxV');letGoAll();v.innerHTML=`<button class="round" aria-label="Back to robes">${ic('left')}</button><iframe title="Weather" allow="geolocation"></iframe>`;const fr=v.lastElementChild;fr.onload=()=>{try{const d=fr.contentDocument.documentElement.style;d.setProperty('--sab',probe.offsetWidth+'px');d.setProperty('--sat',probe.offsetHeight+'px')}catch{}};fr.src=WXURL+'#/today';v.hidden=false;document.body.style.overflow='hidden';if(!calm())v.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'});
 v.querySelector('button').onclick=()=>{const done=()=>{v.hidden=true;v.innerHTML='';document.body.style.overflow='';wxLoad();verdict()};if(calm())return done();const a=v.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:240,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'});a.onfinish=()=>{done();a.cancel()}}}
 $('wxB').onclick=wxOpen;
 
@@ -459,6 +461,6 @@ Promise.race([document.fonts?.load('600 46px Archivo')??0,new Promise(r=>setTime
 // Loading: clothes change on a swaying hanger. It stays long enough to read, so a fast load doesn't flash.
 async function loading(text,work){if(calm())return work();const l=document.createElement('div');l.id='load';l.setAttribute('role','status');l.innerHTML=`<div class="sway"><svg viewBox="0 0 52 50" aria-hidden="true"><path d="M26 27 V21 Q26 17 30 16.500 Q35 15.500 34.500 10.500 Q34 6 29.500 6 Q25.500 6 25 10 M26 27 L6 41 Q3 44 7 45 H45 Q49 44 46 41 Z"/></svg>${[['polo','Gray'],['hoodie','Dark gray'],['tee','Off-white']].map(([type,color],n)=>draw({type,color}).replace('style="',`style="--n:${n};`)).join('')}</div><p>${text}</p>`;document.body.append(l);l.animate([{opacity:0},{opacity:1}],{duration:200});
 try{const[x]=await Promise.all([work(),new Promise(r=>setTimeout(r,1500))]);return x}finally{l.style.opacity=0;setTimeout(()=>l.remove(),300)}}
-const start=d=>{fit();opening();if(st.mode==='a'){st.mode='c';keep()}if(HOME&&!LS.get('ready',0)){setTimeout(wxLoad);return welcome()}wxDraw();setTimeout(wxLoad,600);show(VIEW[st.tab]?st.tab:'pick');if(d?.draft)edit(d.draft.id,d.draft);connect()};
+const start=d=>{fit();opening();if(st.mode==='a'){st.mode='c';keep()}if(HOME&&!LS.get('ready',0)){setTimeout(wxLoad);return welcome()}wxDraw();setTimeout(wxLoad,600);if(WXON)navigator.serviceWorker?.getRegistration(WXURL).then(r=>r?.scope===WXURL&&r.update()).catch(()=>{});show(VIEW[st.tab]?st.tab:'pick');if(d?.draft)edit(d.draft.id,d.draft);connect()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }</script></body></html>
