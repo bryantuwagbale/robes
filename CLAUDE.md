@@ -2,7 +2,7 @@
 A wardrobe picker used as a Home Screen app on an iPhone 17 Pro Max (440x956). One file, no framework: index.html. GitHub Pages serves main as is, so a push to main is a release.
 - This repo is public. Never commit a closet, a backup, or names of the owner's clothes. The closet is loaded from a file and lives in the phone's localStorage (keys closet.*); keep those keys readable by every new version.
 - sw.js serves the app cache-first. After any change, give V in sw.js a new ten-character hex value, or phones keep the old copy.
-- Style: charcoal and gray with round corners, and the clothes are the only color. No glows, gradients or blur; surfaces are one flat step lighter than the ground. Archivo, slightly condensed. Material Symbols only. Motion is short and on opacity and transform, off under Reduce Motion. American spelling.
+- Style: charcoal and gray with round corners, and one accent, the owner's periwinkle (--go #aab2ff, the same as his chess app), for what is selected and what to tap. Glow is very faint and only in the places listed under "glow" in the CSS; don't add more. Surfaces are one flat step lighter than the ground. Archivo, slightly condensed. Material Symbols only. Motion is short and on opacity and transform, off under Reduce Motion. American spelling.
 - Haptics: iOS plays its tap only when a finger lands on a switch control, so tactile() puts an invisible one in every button. iOS 26.5+ gives one fixed-strength tick per tap; script cannot add or strengthen it.
 - The person picks the outfit; the app checks and remembers. Shuffle is the one feature that picks, only when tapped, and it never mixes work with casual.
 - CHART holds the owner's color guide. Pairings come from it; don't invent others.
