@@ -169,13 +169,17 @@ const NECK='<path d="M38 13C42 9 58 9 62 13C58 20 42 20 38 13Z" fill="var(--c)"/
 CUFF='M9.500 43.300L20 49.300M90.500 43.300L80 49.300M26 87.200C42 89.400 58 89.400 74 87.200',CUFFS='M8 78.500L18.800 80.500M92 78.500L81.200 80.500M26.400 86.500C42 88.800 58 88.800 73.600 86.500',
 COLLAR='M38 13C41 9.500 45 8.500 50 8.500C55 8.500 59 9.500 62 13L57.500 25C57 26.300 56 26.300 55 25.200L50 19L45 25.200C44 26.300 43 26.300 42.500 25Z',
 INCOL='<path d="M41.500 12.500C45 9.600 55 9.600 58.500 12.500C55 16.500 52 17.500 50 18.500C48 17.500 45 16.500 41.500 12.500Z" fill="#000" fill-opacity=".42"/>',
+// The shirt collar: two folded points a shade lighter than the cloth, with a shadow under them, so a collared shirt never reads as a tee.
+LEAF='M39.500 7.500C36.500 9.500 34.500 12.500 33.500 16L42.500 29.500C43.400 30.800 44.700 30.700 45.500 29.400L50 21C45.500 17.500 41.500 13 39.500 7.500ZM60.500 7.500C63.500 9.500 65.500 12.500 66.500 16L57.500 29.500C56.600 30.800 55.300 30.700 54.500 29.400L50 21C54.500 17.500 58.500 13 60.500 7.500Z',THROAT='M39.500 7.500C44 5 56 5 60.500 7.500C58.500 13.500 54.500 18 50 21.500C45.500 18 41.500 13.500 39.500 7.500Z',
+COLLARS=`<path d="${THROAT}" ${C}/><path d="${THROAT}" fill="#000" fill-opacity=".46"/><path d="${LEAF}" fill="#000" fill-opacity=".3" transform="translate(0 2)"/><path d="${LEAF}" ${C}/><path d="${LEAF}" fill="#fff" fill-opacity=".1"/><path d="${LEAF}" ${D}/>`,
 HIGH=y=>`<path d="M39 ${y}C43 ${y+2.500} 57 ${y+2.500} 61 ${y}L62.500 15C58 20.500 42 20.500 37.500 15Z" ${C}/><path d="M39 ${y}C43 ${y-2} 57 ${y-2} 61 ${y}C57 ${y+2.500} 43 ${y+2.500} 39 ${y}Z" fill="#000" fill-opacity=".5"/>`,
 BTN=(x,ys)=>ys.map(y=>`<circle cx="${x}" cy="${y}" r="1" fill="var(--dt)"/>`).join('');
 const FLY='<path d="M28.300 13.500C43 15 57 15 71.700 13.500M50 14.500V33M33 16C33 21 31.500 25 29.500 28M67 16C67 21 68.500 25 70.500 28" '+D+'/>';
 const SHAPE={
 tee:[BODY,NECK+`<path d="M36 14C40 24.500 60 24.500 64 14${CUFF}" ${D}/>`],
-polo:[BODY,`<path d="M47.500 22V42H52.500V22${CUFF}" ${D}/><path d="${COLLAR}" ${C}/>${INCOL}${BTN(50,[28,34])}`],
-shirt:[LONG,`<path d="M50 21V91M58.500 41H68V50L63.200 53L58.500 50Z${CUFFS}" ${D}/><path d="${COLLAR}" ${C}/>${INCOL}${BTN(52.500,[33,45,57,69,81])}`],
+polo:[BODY,`<path d="M47.500 22V45H52.500V22${CUFF}" ${D}/>${BTN(50,[31,39])}${COLLARS}`],
+poloknit:[BODY,`<path d="M50 21V38${CUFF}" ${D}/>${COLLARS}`],
+shirt:[LONG,`<path d="M50 21V91M58.500 41H68V50L63.200 53L58.500 50Z${CUFFS}" ${D}/>${BTN(52.500,[33,45,57,69,81])}${COLLARS}`],
 long:[LONG,NECK+`<path d="M36 13C40 23.500 60 23.500 64 13${CUFFS}" ${D}/>`],
 turtle:[LONG,HIGH(4)+`<path d="M38.500 10C43 13 57 13 61.500 10${CUFFS}" ${D}/>`],
 zip:[LONG,HIGH(5.500)+`<path d="M50 9V45${CUFFS}" ${D}/><path d="M50 45V49" stroke="#b9b8b5" stroke-width="1.600" stroke-linecap="round"/>`],
@@ -200,13 +204,16 @@ const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.3+((n>>8)&255)*.59
 const CAT_OF=Object.fromEntries(['top','layer'].flatMap(c=>Object.keys(TYPE[c]).map(t=>[t,c])));let uid=0;
 // A watch's color is its band. The face is white, navy or black, the rim silver or gold.
 const FACE={white:['White','#ecebe6','#2a2a2d'],navy:['Navy','#27407c','#f0efec'],black:['Black','#17171a','#f0efec']},RIM={silver:'#c3c4c8',gold:'#b8995a'};
-function draw(it){const hex=it.type==='watch'&&it.color==='Brown'?'#54341f':CLOTH[it.color]||COLOR[it.color]?.[0]||'#66666a',[p,more]=SHAPE[it.type]||SHAPE.tee,dark=lum(hex)<115,k='k'+(++uid);let pat='';
+function draw(it){const hex=it.type==='watch'&&it.color==='Brown'?'#54341f':CLOTH[it.color]||COLOR[it.color]?.[0]||'#66666a',nm=it.name||'',cloth=!it.type||CAT_OF[it.type],feel=!cloth?'':/ribbed|\bknit\b/i.test(nm)?'rib':/textured|waffle/i.test(nm)?'tex':'',[p,more]=SHAPE[it.type==='polo'&&/\bknit\b/i.test(nm)?'poloknit':it.type]||SHAPE.tee,dark=lum(hex)<115,k='k'+(++uid);let pat='';
 if(it.pat==='stripe')pat=Array.from({length:12},(_,i)=>`<path d="M${i*9} 0V100" stroke="${dark?'#f3e9d2':'#fff'}" stroke-opacity="${dark?.4:.75}" stroke-width="1.600"/>`).join('');
+// A piece with textured, ribbed or knit in its name shows it.
+if(feel==='rib')pat=Array.from({length:25},(_,i)=>`<path d="M${i*4+2} 0V100" stroke="${dark?'#fff':'#000'}" stroke-opacity="${dark?.13:.11}" stroke-width="1.300"/>`).join('');
+if(feel==='tex')pat=`<g stroke="${dark?'#fff':'#000'}" stroke-opacity="${dark?.17:.15}" stroke-width="1.100" stroke-linecap="round">${Array.from({length:22},(_,y)=>`<path d="M${y%2?2.500:0} ${y*4+10}H100" stroke-dasharray="2.400 2.600"/>`).join('')}</g>`;
 if(it.pat==='check')pat=Array.from({length:7},(_,i)=>`<path d="M${i*16} 0V100M0 ${i*16}H100" stroke="#000" stroke-opacity=".17" stroke-width="5"/>`).join('');
 if(it.pat==='splat')pat=[[35,40,2.600,'#b03a3a'],[58,52,3.400,'#3c62ad'],[42,68,2.200,'#f0efec'],[64,75,2.600,'#d9b84a'],[34,80,1.700,'#3c62ad'],[60,34,1.700,'#f0efec'],[50,60,1.700,'#2a2a2d'],[46,46,1.300,'#d9b84a']].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${a[3]}"/>`).join('');
 if(it.pat==='race')pat='<path d="M0 42H100V52H0Z" fill="#b53a3d"/><path d="M0 53H100V57H0Z" fill="#e9e7e2"/>';
 if(it.pat==='block')pat='<path d="M0 0H41L34 39H26V100H0ZM100 0H59L66 39H74V100H100Z" fill="#34343a"/>';
-if(it.pat==='art'){const y=['tee','polo'].includes(it.type)?34:it.type==='hoodie'?43:32;pat=`<g fill="${dark?'#fff':'#000'}" fill-opacity="${dark?.3:.2}"><circle cx="50" cy="${y+8}" r="7.500"/><rect x="39" y="${y+19}" width="22" height="2.600" rx="1.300"/>${it.type==='hoodie'?'':`<rect x="43" y="${y+24}" width="14" height="2.600" rx="1.300"/>`}</g>`}
+if(it.pat==='art'){const y=it.type==='polo'?50:it.type==='shirt'?46:it.type==='tee'?34:it.type==='hoodie'?43:32;pat=`<g fill="${dark?'#fff':'#000'}" fill-opacity="${dark?.3:.2}"><circle cx="50" cy="${y+8}" r="7.500"/><rect x="39" y="${y+19}" width="22" height="2.600" rx="1.300"/>${it.type==='hoodie'?'':`<rect x="43" y="${y+24}" width="14" height="2.600" rx="1.300"/>`}</g>`}
 const fold=FOLD[it.type]||(CAT_OF[it.type]?TOPS:'');
 return`<svg class="g" viewBox="0 0 100 100" aria-hidden="true" style="--c:${hex};--dt:#000000${dark?'73':'42'}${it.type==='watch'?`;--face:${(FACE[it.face]||FACE.white)[1]};--hand:${(FACE[it.face]||FACE.white)[2]};--rim:${RIM[it.rim]||RIM.silver}`:''}"><clipPath id="${k}"><path d="${p}"/></clipPath><path d="${p}" fill="var(--c)"/><g clip-path="url(#${k})">${pat}${fold?`<g fill="none" stroke="#000" stroke-linecap="round"><path d="${fold}" stroke-opacity=".045" stroke-width="7"/><path d="${fold}" stroke-opacity=".06" stroke-width="3"/></g>`:''}</g><path d="${p}" fill="url(#side)"/><path d="${p}" fill="url(#lit)"/>${more}${it.color?'':'<g><circle cx="80" cy="80" r="11" fill="#f0efec"/><text x="80" y="85.600" text-anchor="middle" font-size="16" font-weight="600" fill="#1c1c1e">?</text></g>'}</svg>`}
 
