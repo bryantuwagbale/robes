@@ -12,7 +12,7 @@ A wardrobe picker used as a Home Screen app on an iPhone 17 Pro Max (440x956). O
 - CARE is general guidance by kind of garment. The tag on the garment wins: i.tag (m, h, d) records it and moves the piece to the right load.
 - The watch is a button in the header of Pick (tap: next, then none), never a color. A file {robes:1, add:{id: item}} adds or updates pieces without replacing the closet; use it to hand the owner new pieces.
 - The outfit check has a fixed height (one line, then two). If it grows, the clothes above it jump, so keep its sentences short.
-- Weight (i.wt: 1 light, 2 medium, 3 winter) is checked by clash(): no collared short sleeves under a winter layer, no thin pants with winter cloth. Shuffle never breaks it, palette on or off.
+- Weight (i.wt: 1 light, 2 medium, 3 winter) is checked by clash(): no collared short sleeves under a winter layer, no thin pants with winter cloth. It also keeps collars out from under hoodies and away from slides. Shuffle never breaks it, palette on or off.
 - The app's name is always lowercase: robes.
 - The icon is a robe drawn like the pawn of the owner's chess app: flat #aab2ff, the right half #8790ec, black gaps between solid parts, on a soft gradient from #202020 to #0e0e0e, the one iOS gives the icons beside it. One symbol, no words. The opening may use shading for depth; the rest of the interface stays flat. Give a changed icon a new file name, or phones keep the old one.
 - The launch image is the first frame of the opening (closed closet doors), so iOS hands over without a jump. Keep them the same.

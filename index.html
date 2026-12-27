@@ -152,7 +152,7 @@ const goes=c=>[...new Set([...CHART[c].flat(),...Object.keys(CHART).filter(k=>CH
 // What a piece adds to the count. Jeans are a neutral basic in the guide; brown leather shoes are let off here, since they go with the belt.
 const tone=i=>i.type==='jeans'||i.type==='belt'||i.type==='watch'||((i.type==='dress'||i.type==='boot')&&COLOR[i.color]?.[1]==='brown')?'':COLOR[i.color]?.[1]||'';
 const CAT={top:'Tops',layer:'Layers',bottom:'Bottoms',shoes:'Shoes',extra:'Extras'};
-const TYPE={top:{tee:'Tee',polo:'Polo',shirt:'Button-up',long:'Long sleeve',turtle:'Turtleneck'},layer:{zip:'Quarter-zip',hoodie:'Hoodie',jacket:'Jacket',shell:'Hooded jacket'},bottom:{slacks:'Slacks',jeans:'Jeans',cargo:'Cargos'},shoes:{dress:'Dress shoes',sneaker:'Sneakers',boot:'Boots',slide:'Slides'},extra:{belt:'Belt',watch:'Watch'}};
+const TYPE={top:{tee:'Tee',polo:'Collared',shirt:'Button-up',long:'Long sleeve',turtle:'Turtleneck'},layer:{zip:'Quarter-zip',hoodie:'Hoodie',jacket:'Jacket',shell:'Hooded jacket'},bottom:{slacks:'Slacks',jeans:'Jeans',cargo:'Cargos'},shoes:{dress:'Dress shoes',sneaker:'Sneakers',boot:'Boots',slide:'Slides'},extra:{belt:'Belt',watch:'Watch'}};
 const STATUS={ok:'Wearing',fix:'Fix first',keep:'Keepsake',donate:'Donate'};
 // id | name | category | type | color ('' = not known yet) | uses (w work, c casual) | status | pattern | note
 const HOME=document.documentElement.dataset.home==='1';
@@ -271,16 +271,18 @@ const slots=()=>[...(st.layer?['layer']:[]),'top',...(belts().length?['belt']:[]
 // The watch is a button beside the layer button, not a row: a tap goes to the next one, then to none. It never counts as a color.
 const watches=()=>items().filter(i=>i.type==='watch'&&i.status==='ok'&&(st.mode==='a'||i.use.includes(st.mode)));
 const outfit=()=>[...slots().map(c=>{const p=pool(c);return p.find(i=>i.id===st.sel[st.mode][c])||p[0]}),watches().find(i=>i.id===st.sel[st.mode].watch)].filter(i=>i&&i.id!=='none');
-// Weight: 1 light, 2 medium, 3 winter-thick. It is a guess by kind until the owner sets it. Two rules from menswear guides: a collared short-sleeve shirt goes under a light or medium layer, and thin pants don't go with winter cloth. A plain tee goes under anything.
+// Weight: 1 light, 2 medium, 3 winter-thick. It is a guess by kind until the owner sets it. From menswear guides: a collared short-sleeve shirt goes under a light or medium layer, and thin pants don't go with winter cloth. House rules: no collar under a hoodie or with slides. A plain tee goes under anything.
 const HEFT={1:'Light',2:'Medium',3:'Winter'},heft=i=>+(i.wt||{tee:1,polo:1,shirt:1,shell:1}[i.type]||2);
 function clash(o){const L=o.find(i=>i.cat==='layer'),t=o.find(i=>i.cat==='top'),b=o.find(i=>i.cat==='bottom');
-if(L&&t&&heft(L)===3&&(t.type==='polo'||t.type==='shirt')&&heft(t)===1)return'That jacket is winter-thick. Try a plain tee or a knit under it, or a lighter jacket.';
+const s=o.find(i=>i.cat==='shoes'),collar=t&&(t.type==='polo'||t.type==='shirt');
+if(L&&collar&&L.type==='hoodie')return'A collar bunches under a hoodie. Try a tee under it, or a light jacket over the shirt.';if(collar&&s&&s.type==='slide')return'A collared shirt is too dressed up for slides. Try sneakers or boots.';
+if(L&&t&&heft(L)===3&&t.type==='polo'&&heft(t)===1)return'That jacket is winter-thick. Try a plain tee or a knit under it, or a lighter jacket.';
 if(b&&heft(b)===1&&[L,t].some(i=>i&&heft(i)===3))return'Those pants are thin for winter-thick clothes. Try jeans or slacks.';return''}
 function judge(o){o=o.filter(i=>i.type!=='watch');const un=o.filter(i=>!i.color);if(un.length)return{k:'ask',t:`No color: ${un[0].name}`,s:'Tap to set it, then this can check the outfit.',id:un[0].id};
 const f=[...new Set(o.map(tone).filter(Boolean))],list=f.length>1?f.slice(0,-1).join(', ')+' and '+f.at(-1):f[0],or=a=>a.length>1?a.slice(0,-1).join(', ')+' or '+a.at(-1):a[0];
 const r=f.length>2?{k:'no',t:`${f.length} colors: ${f.join(', ')}`,s:'Two is the limit, plus black and white.'}:f.length===2&&!goes(f[0]).includes(f[1])?{k:'no',t:`Off palette: ${list}`,s:`${f[0][0].toUpperCase()+f[0].slice(1)} goes with ${or(goes(f[0]).slice(0,4))}.`}:{k:'ok',t:f.length===0?'All neutrals':f.length===1?`One color: ${list}`:`On palette: ${list}`,s:''};
 if(r.k==='no'&&st.anyColor){r.k='off';r.t=r.t.replace('Off palette','Colors');r.s='Palette is off, so anything goes.'}
-const cl=clash(o);if(cl){if(r.k==='no')r.s+=' '+cl.split('. ')[0]+'.';else{r.t=r.k==='ok'?'Colors work, weights don\u2019t':'Weights don\u2019t match';r.k='no';r.s=cl}return r}
+const cl=clash(o);if(cl){if(r.k==='no')r.s+=' '+cl.split('. ')[0]+'.';else{r.t=r.k==='ok'?'Colors work, the mix doesn\u2019t':'The mix doesn\u2019t work';r.k='no';r.s=cl}return r}
 const n=wxNotes(o),wn=n.length,off=o.filter(i=>!i.use.includes('w')),shoe=o.find(i=>i.cat==='shoes');
 for(const i of o)if(i.note)n.push(`${i.name}: ${i.note.toLowerCase()}.`);
 const top=o.find(i=>i.cat==='top'),w=top&&lastWorn(top.id,true);if(w&&ago(w)<7)n.push(`You wore this top ${agoText(w)}.`);
@@ -436,7 +438,7 @@ function form(){const d=draft,opt=(k,o,on)=>`<div class="wrap">${Object.entries(
 sheet.innerHTML=`<div class="head"><h2>${d.id?esc(d.name):'Add an item'}</h2><button class="round" data-x aria-label="Close">${ic('close')}</button></div><div class="big" id="prev" style="display:grid">${draw(d)}</div>
 ${d.id?careBox(d):''}${d.id&&wash(d)?`<span class="f">What the tag says</span>${opt('tag',{m:'Machine wash',h:'Hand wash',d:'Dry clean'},v=>v===d.tag)}`:''}${d.type==='watch'?`<span class="f">Face</span>${opt('face',Object.fromEntries(Object.entries(FACE).map(([k,v])=>[k,v[0]])),v=>v===(d.face||'white'))}<span class="f">Rim</span>${opt('rim',{silver:'Silver',gold:'Gold'},v=>v===(d.rim||'silver'))}`:''}<span class="f">${d.type==='watch'?'Band':'Color'}${d.color?': '+d.color:''}</span><div class="sw">${Object.entries(COLOR).map(([n,[h]])=>`<button data-k="color" data-v="${n}" aria-label="${n}" aria-pressed="${n===d.color}" style="background:${h}"></button>`).join('')}</div>
 <label class="f" for="nm">Name</label><input type="text" id="nm" maxlength="40" autocomplete="off" value="${esc(d.name)}" placeholder="Black linen shirt">
-${d.id?'':`<span class="f">Kind</span>${opt('cat',CAT,v=>v===d.cat)}<div style="height:8px"></div>${opt('type',TYPE[d.cat],v=>v===d.type)}`}
+<span class="f">Kind</span>${d.id?'':opt('cat',CAT,v=>v===d.cat)+'<div style="height:8px"></div>'}${opt('type',TYPE[d.cat],v=>v===d.type)}
 ${['top','layer','bottom'].includes(d.cat)?`<span class="f">Weight</span>${opt('wt',HEFT,v=>+v===heft(d))}`:''}<span class="f">Wear it for</span>${opt('use',{w:'Work',c:'Casual'},v=>(d.use||'').includes(v))}<span class="f">Status</span>${opt('status',STATUS,v=>v===d.status)}
 ${wash(d)?`<span class="f">Laundry</span><div class="wrap"><button data-dirty aria-pressed="${!!d.dirty}">In the bin</button></div>`:''}<label class="f" for="nt">Note</label><input type="text" id="nt" maxlength="60" autocomplete="off" value="${esc(d.note)}" placeholder="Needs tailoring"><button class="btn main" data-save style="width:100%;margin-top:18px">Save</button>${d.id?'':'<button class="btn" data-save="more" style="width:100%;margin-top:8px">Save and add another</button>'}`}
 sheet.oninput=e=>{if(!draft)return;if(e.target.id==='nm')draft.name=e.target.value;if(e.target.id==='nt')draft.note=e.target.value};
