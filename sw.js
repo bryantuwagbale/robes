@@ -1,5 +1,5 @@
 // Keeps Robes working offline. V changes with every release.
-const V='robes-761aabc68a',FILES=["./", "manifest.webmanifest", "fonts/archivo.woff2", "icons/apple-touch-icon-v9.png", "icons/favicon-64-v9.png", "icons/icon-192-v9.png", "icons/icon-512-v9.png", "icons/launch-word-1320x2868.png", "icons/maskable-512-v9.png"];
+const V='robes-ac6eab5708',FILES=["./", "manifest.webmanifest", "fonts/archivo.woff2", "icons/apple-touch-icon-v9.png", "icons/favicon-64-v9.png", "icons/icon-192-v9.png", "icons/icon-512-v9.png", "icons/launch-word-1320x2868.png", "icons/maskable-512-v9.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f+'?v='+V.slice(6),{cache:'reload'})).then(r=>{if(!r.ok)throw new Error(f);return c.put(f,r)})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^robes-/.test(x)&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
