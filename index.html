@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="robes">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:80% 100%;font-display:swap}
@@ -20,10 +20,10 @@
 :root,:root[data-theme]{color-scheme:dark;--ground:#1c1c1e;--deep:#262628;--raise:#303033;--line:#39393c;--ink:#f0efec;--soft:#a3a29f;--go:#aab2ff;--tint:#3d4060;--pen:#17192e;--r:14px;
 --e-out:cubic-bezier(.22,1,.36,1);--e-sheet:cubic-bezier(.32,.72,0,1);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--navb:calc(var(--sab)*.6 + 8px);--nav:calc(66px + var(--navb))}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{background:var(--ground);-webkit-text-size-adjust:100%}
+html{background:var(--ground);-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.42 Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;font-stretch:88%;overflow-x:clip;min-height:100dvh}
 h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}h1{font-size:30px;line-height:1;font-weight:600;font-stretch:84%;letter-spacing:-.015em}h2{font-size:21px;line-height:1.15;font-weight:600}
-button,input{font:inherit;color:inherit}button{position:relative;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none;padding:0;transition:opacity .16s,color .2s,background-color .2s}
+button,input{font:inherit;color:inherit}button{position:relative;touch-action:pan-x pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none;padding:0;transition:opacity .16s,color .2s,background-color .2s}
 button:active{opacity:.55}.track button:active{opacity:1}
 :focus-visible{outline:2px solid var(--go);outline-offset:3px}
 .ic{width:23px;height:23px;fill:currentColor;flex:none;display:block}.soft{color:var(--soft)}.small{font-size:14px}
@@ -72,8 +72,8 @@ drag-tick{overflow:hidden;contain:strict;position:absolute;inset:0;display:block
 .tags{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.tags li{display:flex;align-items:center;gap:12px;min-height:52px;font-size:15px;line-height:1.25}.tags svg{width:38px;height:38px;flex:none;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tags .d{fill:var(--ink);stroke:none}.tags .x{stroke:var(--go)}
 .rules{display:grid;gap:9px;color:#cfcecb}
 /* lists */
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 14px;padding:0 18px}.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;min-height:44px;padding:0 15px;border-radius:var(--r);background:var(--deep);font-weight:600;color:var(--soft)}.chips button[aria-pressed=true]{background:var(--tint);color:var(--ink)}
+.chips{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;border-radius:var(--r);scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 15px;border-radius:var(--r);background:var(--deep);font-weight:600;color:var(--soft)}.chips button[aria-pressed=true]{background:var(--tint);color:var(--ink)}
 .gridc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gridc button{padding:14px 10px 12px;background:var(--deep);border-radius:18px;display:grid;justify-items:start;align-content:start;gap:3px;text-align:left;font-size:14px;line-height:1.25;font-weight:500}
 .gridc .g{height:84px;width:100%;margin-bottom:8px}.gridc small{font-size:13px;color:var(--soft)}
@@ -290,6 +290,8 @@ if(VIB)addEventListener('click',e=>{if(e.isTrusted&&e.target.closest?.('button')
 // touch end is prevented, Safari never stops tracking, so every swipe after the first one can tick from its first move.
 // Never set sw.checked: Safari drops its tracking when a script does.
 // A tracked switch also catches the page's next tap, so any touch outside the rails lets go of it first.
+// No zoom, like a native app. The viewport tag and touch-action ask for it; iOS can ignore the tag, so the pinch itself is refused too.
+const noZoom=d=>{for(const t of['gesturestart','gesturechange'])d.addEventListener(t,e=>e.preventDefault(),{passive:false})};noZoom(document);
 const RAILS=new Set();let holder=null;
 const letGo=r=>{if(!r||!r.armAt)return;const now=performance.now(),sw=r.sw;sw.disabled=true;sw.disabled=false;if(now<r.armAt+60){sw.style.display='none';void sw.offsetWidth;clearTimeout(r.back);r.held=true;r.back=setTimeout(()=>{r.held=false;sw.style.display=buzzOn()?'':'none'},r.armAt+90-now)}r.armAt=0;if(holder===r)holder=null},letGoAll=()=>{RAILS.forEach(letGo);RAILS.clear()};
 if(IOS_TAP)addEventListener('touchstart',e=>{if(e.target.nodeName!=='DRAG-TICK')letGo(holder)},{capture:true,passive:true});
@@ -377,7 +379,7 @@ return Array.from({length:8},(_,n)=>{let[x,o]=find(n,[B[0]],[B[1]]);if(x>12||(n>
 return{key:o.map(i=>i.id).join('+'),name:(l||t).name,rest:(l?[t,b]:[b]).map(i=>i.name).join(', '),kind:l?(heft(l)===3?'Winter jacket':TYPE.layer[l.type]):TYPE.top[t.type],w:l?146:122,h:190,svg:l?put(t,68,8,78)+put(b,0,76,100)+put(s,76,122,64)+put(l,0,0,100):put(b,0,76,100)+put(s,64,126,60)+put(t,0,0,100)}})})}
 window.robesDefs=()=>$('fabs').parentElement.innerHTML;
 function wxOpen(){if(navigator.onLine===false&&!wxPlace())return toast('The weather needs a connection the first time.');fitsC={};
-const v=$('wxV');letGoAll();v.innerHTML=`<button class="round" aria-label="Back to robes">${ic('left')}</button><iframe title="Weather" allow="geolocation"></iframe><canvas></canvas>`;const fr=v.querySelector('iframe'),cv=v.lastElementChild;spinRobe(cv,96);fr.onload=()=>{try{if(fr.contentDocument.URL==='about:blank')return}catch{}cv.style.opacity=0;setTimeout(()=>cv.remove(),260);try{const d=fr.contentDocument.documentElement.style;d.setProperty('--sab',probe.offsetWidth+'px');d.setProperty('--sat',probe.offsetHeight+'px')}catch{}};fr.src=WXURL+'#/today';v.hidden=false;document.body.style.overflow='hidden';if(!calm())v.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'});
+const v=$('wxV');letGoAll();v.innerHTML=`<button class="round" aria-label="Back to robes">${ic('left')}</button><iframe title="Weather" allow="geolocation"></iframe><canvas></canvas>`;const fr=v.querySelector('iframe'),cv=v.lastElementChild;spinRobe(cv,96);fr.onload=()=>{try{if(fr.contentDocument.URL==='about:blank')return}catch{}cv.style.opacity=0;setTimeout(()=>cv.remove(),260);try{noZoom(fr.contentDocument);const d=fr.contentDocument.documentElement.style;d.touchAction='pan-x pan-y';d.setProperty('--sab',probe.offsetWidth+'px');d.setProperty('--sat',probe.offsetHeight+'px')}catch{}};fr.src=WXURL+'#/today';v.hidden=false;document.body.style.overflow='hidden';if(!calm())v.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'});
 v.querySelector('button').onclick=()=>{const done=()=>{v.hidden=true;v.innerHTML='';document.body.style.overflow='';wxLoad();verdict()};if(calm())return done();const a=v.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:240,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'});a.onfinish=()=>{done();a.cancel()}}}
 $('wxB').onclick=wxOpen;
 
@@ -475,12 +477,14 @@ $('wear').onclick=()=>{const ids=outfit().map(i=>i.id);if(same(col('wears')[day(
 // A grid draws its first screen at once and the rest as it comes near. The haptic switch of a button waits for its drawing too (tactile), since both are what makes a page of 100 pieces slow on the iPhone.
 const later=(i,n)=>n<15?draw(i):`<svg class="g" viewBox="0 0 100 100" aria-hidden="true" data-l="${esc(i.id)}"></svg>`;
 const gridObs=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting)return;gridObs.unobserve(e.target);const i=byId(e.target.dataset.l);if(i)e.target.outerHTML=draw(i)}),{rootMargin:'1100px 0px'}),gridLater=t=>$(t).querySelectorAll('[data-l]').forEach(x=>gridObs.observe(x));
+// The chosen category is never left cut at the margin: the row moves on to the first one that shows it whole.
+const chipIn=c=>{const p=c.querySelector('[aria-pressed=true]');if(!p||!c.clientWidth)return;const need=p.offsetLeft+p.offsetWidth-c.clientWidth;if(need>c.scrollLeft+1){const to=[...c.children].find(b=>b.offsetLeft>=need);c.scrollTo({left:to?to.offsetLeft:need,behavior:calm()?'auto':'smooth'})}};
 function closet(){drawn_('closet');const gone=items().filter(i=>i.status==='donate').length,all=items().filter(i=>i.status!=='donate'),un=all.filter(i=>!i.color),f=st.cat,show=f==='nocolor'?un:f==='fix'?all.filter(i=>i.status==='fix'):f==='rest'?all.filter(i=>i.status==='ok'&&i.cat!=='extra').sort((a,b)=>(lastWorn(a.id)||'').localeCompare(lastWorn(b.id)||'')):f==='all'?all:f[0]==='~'?all.filter(i=>i.status==='ok'&&i.cat!=='extra'&&i.use.includes('c')&&styOf(i).includes(f[1])):all.filter(i=>i.cat===f);
 const x=$('closet').querySelector('.chips')?.scrollLeft||0;
 $('closet').innerHTML=`<div class="head"><h1>Closet</h1><div style="display:flex;gap:8px">${HOME?`<button class="round" data-data aria-label="Settings">${ic('gear')}</button>`:''}<button class="round" data-add aria-label="Add a piece">${ic('add')}</button></div></div>${un.length&&f!=='nocolor'?`<button class="row call" data-cat="nocolor">${ic('palette')}<div>${un.length} ${un.length===1?'piece needs':'pieces need'} a color<small>Tap one, then tap its color</small></div>${ic('right')}</button>`:''}
 ${gone?`<button class="row call" data-give>${ic('give')}<div>Donate<small>${gone} ${gone===1?'piece':'pieces'} waiting to go</small></div>${ic('right')}</button>`:''}
 <div class="chips">${[['all','All'],...Object.entries(CAT),...Object.entries(STY).map(([k,v])=>['~'+k,v[0]]),['rest','Not worn lately'],['fix','Fix first'],...(un.length||f==='nocolor'?[['nocolor','Needs a color']]:[])].map(([k,t])=>`<button data-cat="${k}" aria-pressed="${k===f}">${t}</button>`).join('')}</div>
-<div class="gridc">${show.map(card).join('')}</div>${show.length?'':`<p class="empty">${f==='nocolor'?'Every piece has a color.':'Nothing here.'}</p>`}`;$('closet').querySelector('.chips').scrollLeft=x;gridLater('closet')}
+<div class="gridc">${show.map(card).join('')}</div>${show.length?'':`<p class="empty">${f==='nocolor'?'Every piece has a color.':'Nothing here.'}</p>`}`;const c=$('closet').querySelector('.chips');c.scrollLeft=x;chipIn(c);gridLater('closet')}
 function card(i,n){const w=lastWorn(i.id),s=i.dirty?'<small class="w">In the laundry</small>':i.status==='fix'?`<small class="w">${esc(i.note||'Fix first')}</small>`:i.status==='keep'?'<small>Keepsake</small>':w?`<small>Worn ${agoText(w)}</small>`:'';return`<button data-e="${esc(i.id)}">${later(i,n)}<span>${esc(i.name)}</span>${s}</button>`}
 /* ---- care: general guidance by kind of garment. The tag inside always wins, and i.tag (m machine, h hand, d dry clean) records what it says. ---- */
 const CARE={tee:['Cold, normal cycle, inside out.','Tumble dry low, or hang it.',"Don't iron over a print."],polo:['Cold, normal cycle, inside out.','Hang it, or tumble dry low.','Smooth the collar flat while it is damp.'],shirt:['Cold or warm, normal cycle, unbuttoned.','Put it on a hanger right away.','Iron it while it is still a little damp.'],long:['Cold, gentle cycle, inside out.','Hang it, or tumble dry low. If it is a knit, dry it flat.','Close zippers and buttons first, so nothing snags.'],turtle:['Cold, gentle cycle, inside out, or by hand.','Lay it flat on a towel and pull it back into shape.',"Don't hang it wet. It stretches. The seam and the label go at the back of the neck."],
